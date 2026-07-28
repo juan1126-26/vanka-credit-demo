@@ -1,58 +1,340 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# VANKA - Demo de Solicitud de Créditos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web desarrollada como prueba técnica para VANKA, enfocada en la gestión del proceso de solicitud de créditos.
 
-## About Laravel
+El proyecto implementa el flujo de solicitud de crédito para personas naturales y jurídicas, incluyendo validaciones de negocio, persistencia en MySQL, cálculo de cuota mensual, autoguardado de borradores, consulta de solicitudes y una base funcional para la gestión interna mediante autenticación y roles.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tecnologías
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* PHP 8.3+
+* Laravel 13
+* MySQL 8+
+* Blade
+* Tailwind CSS
+* Vite
+* JavaScript
+* PHPUnit
+se uso la ultima version de laravel y no la 10 porque al momento de hacer la debida instalación y descarga fue imposible bajarlo de version por temas de compatibilidad y vulnerabilidades.
+### Versiones utilizadas durante el desarrollo
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+PHP:       8.3.32
+Composer:  2.10.1
+Node.js:   24.18.0
+npm:       11.16.0
+MySQL:     8.4.10
+Laravel:   13.23.0
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Requisitos
 
-## Contributing
+Para ejecutar el proyecto localmente se requiere:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* PHP 8.3 o superior
+* Composer
+* Node.js y npm
+* MySQL 8 o superior
 
-## Code of Conduct
+## Instalación
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Clonar el repositorio:
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/juan1126-26/vanka-credit-demo.git
+cd vanka-credit-demo
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Instalar dependencias de PHP:
 
-## License
+```bash
+composer install
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Instalar dependencias de frontend:
+
+```bash
+npm install
+```
+
+Crear el archivo `.env` a partir del ejemplo:
+
+```bash
+cp .env.example .env
+```
+
+En Windows también se puede copiar manualmente `.env.example` como `.env`.
+
+Generar la clave de aplicación:
+
+```bash
+php artisan key:generate
+```
+
+## Configuración de base de datos
+
+Crear una base de datos MySQL. Por ejemplo:
+
+```sql
+CREATE DATABASE hola_laravel;
+```
+
+Configurar las variables de base de datos en `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=hola_laravel
+DB_USERNAME=root
+DB_PASSWORD=TU_PASSWORD
+```
+
+Ejecutar las migraciones:
+
+```bash
+php artisan migrate
+```
+
+## Frontend
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+Compilar los recursos:
+
+```bash
+npm run build
+```
+
+## Ejecutar la aplicación
+
+Iniciar el servidor:
+
+```bash
+php artisan serve
+```
+
+La aplicación estará disponible en:
+
+```text
+http://127.0.0.1:8000
+```
+
+El formulario de inicio de sesión se encuentra en:
+
+```text
+http://127.0.0.1:8000/login
+```
+
+## Funcionalidades implementadas
+
+### Solicitud de crédito
+
+El sistema permite registrar solicitudes para:
+
+* Persona natural
+* Persona jurídica
+
+La solicitud contempla:
+
+* Tipo de persona
+* Datos básicos del solicitante
+* Documento de identidad o NIT
+* Correo electrónico
+* Monto solicitado
+* Plazo en meses
+* Destino del crédito
+* Cuota mensual estimada
+
+### Reglas de negocio
+
+Se implementan las siguientes reglas:
+
+* Monto mínimo: $1.000.000 COP.
+* Persona natural: máximo $20.000.000 COP.
+* Persona jurídica: máximo $80.000.000 COP.
+* Plazo permitido: entre 6 y 48 meses.
+* Persona natural: edad mínima de 18 años.
+* Destino del crédito obligatorio.
+* La cuota mensual se calcula utilizando una tasa fija del 2% mensual.
+
+Las reglas críticas se validan en backend antes de registrar una solicitud.
+
+### Cálculo de cuota
+
+La cuota mensual utiliza la fórmula de cuota fija:
+
+```text
+P × [i(1+i)^n] / [(1+i)^n - 1]
+```
+
+Donde:
+
+* `P` = monto solicitado
+* `i` = tasa mensual (2%)
+* `n` = número de meses
+
+El frontend muestra la estimación en tiempo real y el backend vuelve a calcular el valor antes de persistirlo.
+
+### Autoguardado
+
+El formulario permite guardar automáticamente el progreso como borrador en la base de datos.
+
+El autoguardado utiliza una estrategia de debounce para evitar crear registros innecesarios durante la escritura.
+
+El borrador puede recuperarse posteriormente utilizando el documento/NIT y correo electrónico del solicitante.
+
+### Mis solicitudes
+
+El solicitante puede consultar sus solicitudes y visualizar su estado.
+
+Los estados de negocio contemplados incluyen:
+
+* Recibida
+* Analizado
+* Aprobado
+* Rechazado
+
+También existe el estado interno `draft` para representar una solicitud que todavía no ha sido enviada.
+
+## Autenticación y roles
+
+El proyecto incorpora autenticación para el acceso a las funcionalidades internas.
+
+Se contemplan los siguientes roles:
+
+* `analyst` — Analista
+* `admin` — Administrador
+
+El acceso a las funcionalidades internas se controla mediante middleware basado en el rol del usuario autenticado.
+
+## Usuarios de prueba
+
+Para crear usuarios locales de prueba, ejecutar:
+
+```bash
+php artisan tinker
+```
+
+### Usuario analista
+
+```php
+\App\Models\User::create([
+    'name' => 'Analista VANKA',
+    'email' => 'analista@vanka.test',
+    'password' => \Illuminate\Support\Facades\Hash::make('Analista123!'),
+    'role' => 'analyst',
+]);
+```
+
+### Usuario administrador
+
+```php
+\App\Models\User::create([
+    'name' => 'Administrador VANKA',
+    'email' => 'admin@vanka.test',
+    'password' => \Illuminate\Support\Facades\Hash::make('Admin123!'),
+    'role' => 'admin',
+]);
+```
+
+Salir de Tinker:
+
+```php
+exit
+```
+
+Credenciales locales de prueba:
+
+| Rol           | Usuario               | Contraseña     |
+| ------------- | --------------------- | -------------- |
+| Analista      | `analista@vanka.test` | `Analista123!` |
+| Administrador | `admin@vanka.test`    | `Admin123!`    |
+
+> Estas credenciales son únicamente para pruebas locales y no deben utilizarse en producción.
+
+## Pruebas automatizadas
+
+Ejecutar todas las pruebas:
+
+```bash
+php artisan test
+```
+
+Las pruebas cubren, entre otros aspectos:
+
+* Límites de monto para persona natural.
+* Límites de monto para persona jurídica.
+* Límites de plazo.
+* Edad mínima.
+* Cálculo de cuota mensual.
+* Registro de solicitudes válidas.
+* Rechazo de solicitudes inválidas.
+* Guardado de borradores.
+* Actualización de borradores.
+* Recuperación de borradores.
+* Envío de borradores como solicitudes recibidas.
+
+Resultado validado durante el desarrollo:
+
+```text
+Tests:    11 passed
+Assertions: 39
+```
+
+## Estructura principal
+
+La aplicación utiliza una separación de responsabilidades basada en:
+
+* `Models` — entidades y relaciones Eloquent.
+* `Controllers` — manejo de las solicitudes HTTP.
+* `Form Requests` — validación de datos de entrada.
+* `Services` — lógica de negocio.
+* `Enums` — tipos de persona, estados y roles.
+* `Middleware` — control de acceso.
+* `Blade Views` — interfaz web.
+* `Migrations` — estructura y evolución de la base de datos.
+* `Tests` — pruebas automatizadas.
+
+## Base de datos
+
+Las principales entidades utilizadas son:
+
+* `users`
+* `applicants`
+* `natural_person_profiles`
+* `legal_person_profiles`
+* `credit_applications`
+* `credit_application_status_histories`
+
+Las migraciones se encuentran en:
+
+```text
+database/migrations
+```
+
+## Estado del proyecto
+
+El proyecto corresponde a una demo técnica desarrollada para demostrar el flujo de solicitud de crédito y una base funcional para la gestión interna.
+
+Se priorizaron:
+
+1. Persistencia de información.
+2. Reglas de negocio.
+3. Cálculo de cuota.
+4. Autoguardado de borradores.
+5. Consulta de solicitudes.
+6. Autenticación y roles.
+7. Validaciones backend.
+8. Pruebas automatizadas.
+
+La arquitectura está preparada para continuar ampliando la consola interna y las funcionalidades administrativas.
+
+## Seguridad
+
+No se incluye el archivo `.env` en el repositorio.
+
+Cada entorno debe configurar sus propias credenciales de base de datos y variables de entorno a partir de `.env.example`.
