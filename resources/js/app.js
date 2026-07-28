@@ -53,6 +53,10 @@ function initCreditForm() {
     };
 
     const syncSharedFields = (event) => {
+        if (event.target.matches('[data-numeric]')) {
+            event.target.value = event.target.value.replace(/\D/g, '');
+        }
+
         if (event.target === email) {
             emailMirror.value = email.value;
         }
@@ -75,6 +79,111 @@ function initCreditForm() {
         const months = form.querySelector('[name="term_months"]').value;
         const payment = calculatePayment(amount, months);
         paymentOutput.textContent = money.format(payment);
+    };
+
+    const setFieldError = (name, message) => {
+        const output = form.querySelector(`[data-field-error="${name}"]`);
+        const field = form.querySelector(`[data-error-target="${name}"]`);
+
+        if (output) {
+            output.textContent = message || '';
+        }
+
+        if (field) {
+            field.classList.toggle('border-[#8a1f1f]', Boolean(message));
+            field.classList.toggle('border-[#cbd6ce]', !message);
+        }
+    };
+
+    const visibleValue = (name) => form.querySelector(`[name="${name}"]`)?.value.trim() ?? '';
+
+    const validateCreditForm = () => {
+        const type = personType();
+        const amount = Number(visibleValue('requested_amount'));
+        const months = Number(visibleValue('term_months'));
+        const birthDate = visibleValue('birth_date');
+        let valid = true;
+
+        ['document_number', 'nit', 'email', 'first_names', 'last_names', 'birth_date', 'business_name', 'phone', 'requested_amount', 'term_months', 'credit_purpose'].forEach((name) => setFieldError(name, ''));
+
+        if (!visibleValue('email')) {
+            setFieldError('email', 'El correo electronico es obligatorio.');
+            valid = false;
+        }
+
+        if (type === 'natural') {
+            if (!visibleValue('document_number')) {
+                setFieldError('document_number', 'El numero de documento es obligatorio.');
+                valid = false;
+            }
+
+            if (!visibleValue('first_names')) {
+                setFieldError('first_names', 'Los nombres son obligatorios.');
+                valid = false;
+            }
+
+            if (!visibleValue('last_names')) {
+                setFieldError('last_names', 'Los apellidos son obligatorios.');
+                valid = false;
+            }
+
+            if (!birthDate) {
+                setFieldError('birth_date', 'La fecha de nacimiento es obligatoria.');
+                valid = false;
+            } else {
+                const eighteenthBirthday = new Date(birthDate);
+                eighteenthBirthday.setFullYear(eighteenthBirthday.getFullYear() + 18);
+
+                if (eighteenthBirthday > new Date()) {
+                    setFieldError('birth_date', 'La persona natural debe tener minimo 18 anos.');
+                    valid = false;
+                }
+            }
+        } else {
+            if (!visibleValue('nit')) {
+                setFieldError('nit', 'El NIT es obligatorio.');
+                valid = false;
+            }
+
+            if (!visibleValue('business_name')) {
+                setFieldError('business_name', 'La razon social es obligatoria.');
+                valid = false;
+            }
+        }
+
+        if (!visibleValue('phone')) {
+            setFieldError('phone', 'El telefono es obligatorio.');
+            valid = false;
+        }
+
+        if (!amount) {
+            setFieldError('requested_amount', 'El monto solicitado es obligatorio.');
+            valid = false;
+        } else if (amount < 1000000) {
+            setFieldError('requested_amount', 'El monto minimo es $1.000.000 COP.');
+            valid = false;
+        } else if (type === 'natural' && amount > 20000000) {
+            setFieldError('requested_amount', 'El monto maximo para persona natural es $20.000.000 COP.');
+            valid = false;
+        } else if (type === 'legal' && amount > 80000000) {
+            setFieldError('requested_amount', 'El monto maximo para persona juridica es $80.000.000 COP.');
+            valid = false;
+        }
+
+        if (!months) {
+            setFieldError('term_months', 'El plazo es obligatorio.');
+            valid = false;
+        } else if (months < 6 || months > 48) {
+            setFieldError('term_months', 'El plazo debe estar entre 6 y 48 meses.');
+            valid = false;
+        }
+
+        if (!visibleValue('credit_purpose')) {
+            setFieldError('credit_purpose', 'El destino del credito es obligatorio.');
+            valid = false;
+        }
+
+        return valid;
     };
 
     const hasIdentity = () => {
@@ -127,12 +236,20 @@ function initCreditForm() {
         syncSharedFields(event);
         syncSections();
         refreshPayment();
+        validateCreditForm();
         window.clearTimeout(saveTimer);
         saveTimer = window.setTimeout(saveDraft, 700);
     };
 
     form.addEventListener('input', scheduleSave);
     form.addEventListener('change', scheduleSave);
+    form.addEventListener('submit', (event) => {
+        syncSections();
+
+        if (!validateCreditForm()) {
+            event.preventDefault();
+        }
+    });
     window.addEventListener('beforeunload', () => {
         if (hasIdentity()) {
             navigator.sendBeacon?.(form.dataset.draftUrl, new FormData(form));
@@ -141,6 +258,35 @@ function initCreditForm() {
 
     syncSections();
     refreshPayment();
+}
+
+function initInternalActionTabs() {
+    const root = document.querySelector('[data-action-tabs]');
+
+    if (!root) {
+        return;
+    }
+
+    const buttons = [...root.querySelectorAll('[data-action-tab]')];
+    const panels = [...root.querySelectorAll('[data-action-panel]')];
+
+    const activate = (name) => {
+        buttons.forEach((button) => {
+            const active = button.dataset.actionTab === name;
+            button.classList.toggle('bg-[#26332f]', active);
+            button.classList.toggle('text-white', active);
+            button.classList.toggle('bg-white', !active);
+            button.classList.toggle('text-[#26332f]', !active);
+        });
+
+        panels.forEach((panel) => panel.classList.toggle('hidden', panel.dataset.actionPanel !== name));
+    };
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => activate(button.dataset.actionTab));
+    });
+
+    activate(buttons[0]?.dataset.actionTab ?? 'approve');
 }
 
 function initLookupForm() {
@@ -171,4 +317,5 @@ function initLookupForm() {
 document.addEventListener('DOMContentLoaded', () => {
     initCreditForm();
     initLookupForm();
+    initInternalActionTabs();
 });

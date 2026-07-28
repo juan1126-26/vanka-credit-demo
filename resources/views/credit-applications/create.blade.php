@@ -53,28 +53,34 @@
                     <h2 class="text-lg font-bold text-[#123c35]">Datos personales</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <label class="block">
-                            <span class="text-sm font-semibold">Numero de documento</span>
-                            <input name="document_number" value="{{ $documentNumber }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Numero de documento *</span>
+                            <input name="document_number" inputmode="numeric" pattern="[0-9]*" data-numeric data-error-target="document_number" value="{{ $documentNumber }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="document_number" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('document_number'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Email</span>
-                            <input name="email" type="email" value="{{ $email }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Email *</span>
+                            <input name="email" type="email" required data-error-target="email" value="{{ $email }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="email" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('email'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Nombres</span>
-                            <input name="first_names" value="{{ old('first_names', $natural?->first_names) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Nombres *</span>
+                            <input name="first_names" data-error-target="first_names" value="{{ old('first_names', $natural?->first_names) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="first_names" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('first_names'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Apellidos</span>
-                            <input name="last_names" value="{{ old('last_names', $natural?->last_names) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Apellidos *</span>
+                            <input name="last_names" data-error-target="last_names" value="{{ old('last_names', $natural?->last_names) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="last_names" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('last_names'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Fecha de nacimiento</span>
-                            <input name="birth_date" type="date" value="{{ old('birth_date', $natural?->birth_date?->format('Y-m-d')) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Fecha de nacimiento *</span>
+                            <input name="birth_date" type="date" data-error-target="birth_date" value="{{ old('birth_date', $natural?->birth_date?->format('Y-m-d')) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="birth_date" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('birth_date'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Telefono</span>
-                            <input name="phone" value="{{ old('phone', $natural?->phone ?? $legal?->phone) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Telefono *</span>
+                            <input name="phone" inputmode="numeric" pattern="[0-9]*" data-numeric data-error-target="phone" value="{{ old('phone', $natural?->phone ?? $legal?->phone) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="phone" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('phone'){{ $message }}@enderror</p>
                         </label>
                     </div>
                 </section>
@@ -83,20 +89,22 @@
                     <h2 class="text-lg font-bold text-[#123c35]">Datos de la empresa</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <label class="block">
-                            <span class="text-sm font-semibold">NIT</span>
-                            <input name="nit" value="{{ $nit }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">NIT *</span>
+                            <input name="nit" inputmode="numeric" pattern="[0-9]*" data-numeric data-error-target="nit" value="{{ $nit }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="nit" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('nit'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
                             <span class="text-sm font-semibold">Email</span>
                             <input name="legal_email_display" type="email" value="{{ $email }}" data-email-mirror class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
                         </label>
                         <label class="block sm:col-span-2">
-                            <span class="text-sm font-semibold">Razon social</span>
-                            <input name="business_name" value="{{ old('business_name', $legal?->business_name) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Razon social *</span>
+                            <input name="business_name" data-error-target="business_name" value="{{ old('business_name', $legal?->business_name) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="business_name" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('business_name'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Telefono</span>
-                            <input name="legal_phone_display" value="{{ old('phone', $legal?->phone ?? $natural?->phone) }}" data-phone-mirror class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Telefono *</span>
+                            <input name="legal_phone_display" inputmode="numeric" pattern="[0-9]*" data-numeric data-phone-mirror value="{{ old('phone', $legal?->phone ?? $natural?->phone) }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
                         </label>
                     </div>
                 </section>
@@ -105,16 +113,19 @@
                     <h2 class="text-lg font-bold text-[#123c35]">Condiciones del credito</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <label class="block">
-                            <span class="text-sm font-semibold">Monto solicitado</span>
-                            <input name="requested_amount" type="number" min="1000000" step="1000" value="{{ $amount }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Monto solicitado *</span>
+                            <input name="requested_amount" type="number" min="1000000" step="1000" required data-error-target="requested_amount" value="{{ $amount }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="requested_amount" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('requested_amount'){{ $message }}@enderror</p>
                         </label>
                         <label class="block">
-                            <span class="text-sm font-semibold">Plazo en meses</span>
-                            <input name="term_months" type="number" min="6" max="48" value="{{ $term }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <span class="text-sm font-semibold">Plazo en meses *</span>
+                            <input name="term_months" type="number" min="6" max="48" required data-error-target="term_months" value="{{ $term }}" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">
+                            <p data-field-error="term_months" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('term_months'){{ $message }}@enderror</p>
                         </label>
                         <label class="block sm:col-span-2">
-                            <span class="text-sm font-semibold">Destino del credito</span>
-                            <textarea name="credit_purpose" rows="4" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">{{ $purpose }}</textarea>
+                            <span class="text-sm font-semibold">Destino del credito *</span>
+                            <textarea name="credit_purpose" rows="4" required data-error-target="credit_purpose" class="mt-1 w-full rounded-md border border-[#cbd6ce] px-3 py-2 focus:border-[#123c35] focus:outline-none">{{ $purpose }}</textarea>
+                            <p data-field-error="credit_purpose" class="mt-1 text-xs font-semibold text-[#8a1f1f]">@error('credit_purpose'){{ $message }}@enderror</p>
                         </label>
                     </div>
                 </section>
